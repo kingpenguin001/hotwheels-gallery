@@ -29,8 +29,10 @@ function entry(car) {
   photo.querySelector("img").src = "img/full/" + car.code + ".jpg";
   photo.querySelector("img").alt = car.model;
   photo.querySelector("span").textContent = "View in garage ↗";
-  card.querySelector(".meta").textContent =
-    "#" + car.id + " / Ruhaan’s rating ★ " + car.rating + "/5 / Owned ×" + car.qty;
+  const bay = document.createElement("span");
+  bay.className = "bay";
+  bay.textContent = "Bay " + String(car.id).padStart(2, "0");
+  card.querySelector(".meta").append(bay, "Ruhaan’s rating ★ " + car.rating + "/5 · Owned ×" + car.qty);
   card.querySelector("h3").textContent = car.model;
   card.querySelector("p").textContent = noteFor(car).clue;
   const release = card.querySelector(".release");
@@ -86,7 +88,7 @@ function filterCars(theme) {
 
 byId("intro").textContent = cars.length + " models from Ruhaan’s collection. Pick a pair and spot the details together.";
 for (const car of [...cars].sort((a, b) => a.model.localeCompare(b.model))) {
-  byId("jump").add(new Option(car.model, car.code));
+  byId("jump").add(new Option(car.model + " · Bay " + String(car.id).padStart(2, "0"), car.code));
   const button = document.createElement("button");
   button.value = car.code;
   const image = new Image();

@@ -22,21 +22,21 @@ button, select {
 }
 button:hover, select:hover, button[aria-current=true] { border-color: var(--accent); }
 :focus-visible { outline: 3px solid #ff9e46; outline-offset: 3px; }
-header { border-top: 5px solid #ff6a00; border-bottom: 1px solid var(--line); }
-nav, main { width: min(1120px, 92%); margin: auto; }
-nav, .heading, .prompt, .arrows, #filters, .release {
+
+main { width: min(1120px, 92%); margin: auto; }
+.jump, .heading, .prompt, .arrows, #filters, .release {
   display: flex;
   align-items: center;
   gap: 12px;
 }
-nav, .heading, .release { justify-content: space-between; }
-nav { padding: 14px 0; font-size: 14px; }
-nav a { font-weight: 800; text-decoration: none; color: white; }
-nav span { color: var(--accent); margin-right: 6px; }
-select { width: 245px; margin-left: 10px; }
-.heading { margin: 35px 0 24px; flex-wrap: wrap; }
-h1, h3 { font-weight: 950; text-transform: uppercase; font-style: italic; line-height: 1.04; }
-h1 { font-size: clamp(32px, 5vw, 56px); letter-spacing: -.045em; }
+.jump, .heading, .release { justify-content: space-between; }
+.jump { padding: 14px 0; font-size: 14px; }
+.jump strong { font: 700 22px var(--sign); text-transform: uppercase; color: var(--ivory); }
+
+select { width: 300px; margin-left: 10px; }
+.heading { margin: 14px 0 24px; flex-wrap: wrap; }
+h1, h3 { font-family: var(--sign); font-weight: 700; text-transform: uppercase; font-style: italic; line-height: 1.04; }
+h1 { font-size: clamp(32px, 5vw, 56px); letter-spacing: 0; }
 em { color: var(--accent); }
 .heading p, .copy p { color: var(--muted); margin-top: 10px; }
 details { color: var(--accent); font-size: 15px; }
@@ -45,10 +45,12 @@ details a { display: inline-block; margin-top: 10px; }
 summary { font-weight: 700; }
 section { margin-bottom: 46px; scroll-margin-top: 12px; }
 .prompt {
-  background: linear-gradient(110deg,#ff740e,#ffca22);
+  background: linear-gradient(110deg,#ffa925,#ffce5d);
   color: #111;
   padding: 12px 20px 0 12px;
-  border-radius: 18px 18px 0 0;
+  border-radius: 8px 8px 0 0;
+  border-bottom: 6px solid;
+  border-image: repeating-linear-gradient(-55deg, #101a26 0 6px, var(--paint) 6px 12px) 6;
   gap: 18px;
 }
 .prompt img { width: 85px; height: 90px; object-fit: contain; object-position: bottom; align-self: end; }
@@ -60,7 +62,7 @@ h2 { line-height: 1.2; font-size: clamp(21px, 2.3vw, 28px); letter-spacing: -.02
 .arrows button:hover { background: white; color: #111; }
 .arrows button:focus-visible { outline-color: #111; }
 #comparison { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
-article { display: flex; flex-direction: column; background: var(--panel); border-radius: 0 0 16px 16px; }
+article { display: flex; flex-direction: column; background: var(--enamel); border: 1px solid var(--steel); border-radius: 0 0 8px 8px; }
 article:only-child { grid-column: 1/-1; }
 .photo { display: block; position: relative; }
 .photo img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
@@ -77,10 +79,10 @@ article:only-child { grid-column: 1/-1; }
 }
 .photo:hover span, [aria-pressed=true] { background: var(--accent); color: #111; }
 .copy { padding: 22px; flex: 1; display: flex; flex-direction: column; }
-.meta { color: var(--accent); letter-spacing: .055em; }
+.meta { display: flex; align-items: center; gap: 12px; color: var(--paint); letter-spacing: .04em; }
 h3 { margin-top: 8px; font-size: clamp(22px,2.3vw,30px); }
 .copy p { margin-bottom: 20px; }
-.release { border-top: 1px solid var(--line); padding-top: 14px; margin-top: auto; flex-wrap: wrap; gap: 6px; font-size: 14px; }
+.release { border-top: 1px dashed #85929e; padding-top: 14px; margin-top: auto; flex-wrap: wrap; gap: 6px; font-size: 14px; }
 .release span { width: 100%; color: var(--muted); }
 .release a { font-weight: 700; }
 #filters { flex-wrap: wrap; gap: 7px; margin: 18px 0; font-size: 14px; }
@@ -88,8 +90,8 @@ h3 { margin-top: 8px; font-size: clamp(22px,2.3vw,30px); }
 #grid button { padding: 0 0 12px; overflow: hidden; border-radius: 12px; font-size: 13px; }
 #grid img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; margin-bottom: 10px; }
 @media (max-width: 720px) {
-  nav, label { display: grid; gap: 6px; }
-  nav { grid-template-columns: 1fr; }
+  .jump, label { display: grid; gap: 6px; }
+  .jump { grid-template-columns: 1fr; }
   label { grid-template-columns: auto minmax(0,1fr); align-items: center; }
   select { width: 100%; margin: 0; }
   #comparison { grid-template-columns: 1fr; }

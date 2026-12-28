@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hot Wheels field guide · Ruhaan’s Garage</title>
+  <link rel="stylesheet" href="garage.css">
   <link rel="stylesheet" href="guide.css">
   <script defer src="cars.js"></script>
   <script defer src="guide-data.js"></script>
@@ -11,12 +12,16 @@
 </head>
 <body>
   <header>
-    <nav aria-label="Garage">
-      <a href="index.html?notour"><span aria-hidden="true">←</span> Ruhaan’s Garage</a>
-      <label>Jump to a car <select id="jump"></select></label>
+    <nav class="garage-nav" aria-label="Ruhaan's Garage">
+      <a href="index.html?notour">← Garage floor</a>
+      <span aria-current="page">Hot Wheels field guide</span>
     </nav>
   </header>
   <main>
+    <div class="jump">
+      <strong>Ruhaan’s Garage</strong>
+      <label>Jump to a car <select id="jump"></select></label>
+    </div>
     <div class="heading">
       <div>
         <h1>Hot Wheels <em>field guide</em></h1>

@@ -1,0 +1,86 @@
+@font-face {
+  font-family: "Barlow Condensed";
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/barlow-condensed.woff2") format("woff2");
+}
+
+:root {
+  --paint: #ffc236;
+  --ivory: #fff1d3;
+  --steel: #35485c;
+  --enamel: #142638;
+  --sign: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+
+body {
+  background-color: #0b141f;
+  background-image: radial-gradient(circle, #809ec114 1px, transparent 1.5px);
+  background-size: 9px 9px;
+}
+
+.workshop {
+  margin: 0;
+  background: repeating-linear-gradient(#112338 0 7px, #06111e 8px 10px);
+  overflow: hidden;
+}
+
+.workshop img {
+  display: block;
+  width: min(100%, 1380px);
+  height: clamp(156px, 26vw, 358px);
+  object-fit: cover;
+  margin: auto;
+  box-shadow: 0 0 40px 12px #030910;
+}
+
+.garage-nav {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  background: linear-gradient(#263d51, #112233);
+  border-block: 1px solid #486079;
+  box-shadow: 0 4px 12px #0006;
+}
+
+.garage-nav > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ivory);
+  text-decoration: none;
+  text-transform: uppercase;
+  font: 700 clamp(16px, 2vw, 20px)/1.1 var(--sign);
+  letter-spacing: .045em;
+  padding: 13px clamp(14px, 3vw, 48px);
+  transform: skewX(-12deg);
+}
+
+.garage-nav [hidden], .garage-nav:has([hidden]) { display: none; }
+.garage-nav [aria-current] {
+  background: var(--paint);
+  color: #101a26;
+  box-shadow: inset 0 -4px #c17b1c;
+}
+
+.garage-nav a:hover { background: #37536e; }
+.garage-nav a:focus-visible { outline: 3px solid white; outline-offset: -4px; }
+
+.bay {
+  display: inline-block;
+  background: #112336;
+  color: var(--ivory);
+  border: 1px solid #eed7a9;
+  outline: 2px solid #112336;
+  box-shadow: 0 3px 6px #0006;
+  border-radius: 3px;
+  font: 700 15px/1.2 var(--sign);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  padding: 2px 9px;
+  white-space: nowrap;
+}
+
+@media (max-width: 370px) {
+  .garage-nav > * { padding-inline: 9px; letter-spacing: .02em; }
+}
