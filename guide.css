@@ -10,6 +10,7 @@
 }
 * { box-sizing: border-box; }
 body, h1, h2, h3, p { margin: 0; }
+footer { margin-top: 28px; color: var(--muted); font-size: 14px; text-align: center; }
 a { color: var(--accent); text-underline-offset: 4px; }
 button, select, summary { font: inherit; cursor: pointer; }
 button, select {

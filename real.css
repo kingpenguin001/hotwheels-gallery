@@ -31,7 +31,10 @@ img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; bac
 strong { color: var(--paint); white-space: nowrap; }
 .actions div { display: flex; gap: 8px; }
 .actions div a { padding: 10px 18px; text-decoration: none; }
-.credit { color: #b6c6d6; font-size: 13px; margin-bottom: 36px; }
+.credit { color: #b6c6d6; font-size: 13px; }
+.photo-usage { border-left: 3px solid var(--steel); padding-left: 14px; margin-bottom: 32px; color: #c4d2df; font-size: 14px; }
+.photo-usage p { margin: 6px 0; }
+.photo-usage strong { font: 700 14px system-ui, sans-serif; text-transform: none; color: var(--ivory); margin-right: 4px; }
 #tally { margin-bottom: 0; }
 #bays { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(155px, 46%), 1fr)); gap: 12px; }
 #bays a { padding: 7px; font: 700 17px/1.25 var(--sign); text-decoration: none; }
