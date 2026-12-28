@@ -117,7 +117,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px}
   <p class="count" id="count"></p>
   <div class="grid" id="grid"></div>
 </main>
-<div class="lb" id="lb">
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Car photo">
   <button class="x" aria-label="Close">&times;</button>
   <button class="prev" aria-label="Previous">&#8249;</button>
   <img id="lbimg" alt="">
@@ -182,7 +182,7 @@ function render(){
   view.sort((a,b)=>s==="rating"?b.rating-a.rating||a.id-b.id:s==="name"?a.model.localeCompare(b.model):s==="brand"?a.brand.localeCompare(b.brand)||a.id-b.id:a.id-b.id);
   document.getElementById("count").textContent=`Showing ${view.length} of ${CARS.length} models`;
   document.getElementById("grid").innerHTML=view.length?view.map((c,i)=>`
-    <div class="card" data-i="${i}">
+    <div class="card" tabindex="-1" data-i="${i}">
       <span class="num">#${c.id}</span>${c.qty>1?`<span class="qty">×${c.qty}</span>`:""}
       <div class="ph"><img loading="lazy" src="${thumb(c)}" alt="${esc(c.model)}"></div>
       <div class="info"><h3>${esc(c.model)}</h3><div class="row">${badge(c.brand)}<span class="stars">${stars(c.rating)}</span></div></div>
@@ -201,22 +201,38 @@ function open(i){cur=(i+view.length)%view.length;const c=view[cur];
     link.textContent = "Explore in field guide →";
     document.getElementById("lbcap").append(link);
   }
-  lb.classList.add("open")}
-function close(){lb.classList.remove("open")}
+  lb.classList.add("open");
+  if (!lb.contains(document.activeElement)) lb.querySelector(".x").focus();
+}
+function close(){
+  lb.classList.remove("open");
+  document.querySelector('#grid [data-i="' + cur + '"]')?.focus();
+}
 lb.querySelector(".x").onclick=close;
 lb.querySelector(".prev").onclick=()=>open(cur-1);
 lb.querySelector(".next").onclick=()=>open(cur+1);
 lb.onclick=e=>{if(e.target===lb)close()};
-document.onkeydown=e=>{if(!lb.classList.contains("open"))return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")open(cur-1);if(e.key==="ArrowRight")open(cur+1)};
+document.onkeydown = event => {
+  if (!lb.classList.contains("open")) return;
+  if (event.key === "Escape") close();
+  if (event.key === "ArrowLeft") open(cur - 1);
+  if (event.key === "ArrowRight") open(cur + 1);
+  if (event.key === "Tab") {
+    const first = lb.querySelector(".x");
+    const last = lb.querySelector(".next");
+    const boundary = event.shiftKey ? first : last;
+    if (document.activeElement === boundary || !lb.contains(document.activeElement)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    }
+  }
+};
 let tx=null;lb.addEventListener("touchstart",e=>tx=e.touches[0].clientX);
 lb.addEventListener("touchend",e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)open(cur+(d<0?1:-1));tx=null});
 render();
 const requestedCode = new URLSearchParams(location.search).get("car");
 const requestedIndex = view.findIndex(car => car.code === requestedCode);
-if (requestedIndex >= 0) {
-  open(requestedIndex);
-  lb.querySelector(".x").focus();
-}
+if (requestedIndex >= 0) open(requestedIndex);
 // ---- Ruhaan's intro tour ----
 const AVATAR=document.getElementById("guideImg").src;
 document.getElementById("replay").style.backgroundImage=`url("${AVATAR}")`;
