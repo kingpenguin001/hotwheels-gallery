@@ -69,6 +69,9 @@ function showCar() {
 function selectCar(code) {
   if (location.hash !== "#" + code) history.pushState(null, "", "#" + code);
   showCar();
+  if (!byId("feature").contains(document.activeElement)) {
+    byId("feature").focus({preventScroll: true});
+  }
   byId("feature").scrollIntoView({block: "start"});
 }
 
