@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toy vs real · Ruhaan’s Garage</title>
+  <link rel="stylesheet" href="garage.css">
+  <link rel="stylesheet" href="real.css">
+  <script defer src="cars.js"></script>
+  <script defer src="real-data.js"></script>
+  <script defer src="real.js"></script>
+</head>
+<body>
+  <nav class="garage-nav" aria-label="Ruhaan's Garage">
+    <a href="index.html?notour">Garage floor</a>
+    <a href="guide.html">Hot Wheels field guide</a>
+    <span aria-current="page">Real cars</span>
+  </nav>
+  <main>
+    <header>
+      <h1>Toy <em>vs</em> real</h1>
+      <label>Choose a bay <select id="jump"></select></label>
+    </header>
+    <section aria-label="Car comparison">
+      <div class="pair">
+        <article>
+          <h2><span class="bay" id="bay"></span> <span id="model"></span></h2>
+          <a id="garage"><img id="toy" alt=""></a>
+        </article>
+        <article>
+          <h2><span class="bay">Full size</span> <span id="name"></span></h2>
+          <img id="real" alt="">
+        </article>
+      </div>
+      <p class="clue" aria-live="polite"><strong>Spot it</strong> <span id="clue"></span></p>
+      <div class="actions">
+        <a id="return"></a>
+        <div><a id="prev">← Previous</a> <a id="next">Next →</a></div>
+      </div>
+      <p class="credit">Full-size photo by <a id="source"></a> via Wikimedia Commons · <a id="license"></a> · Resized to WebP</p>
+    </section>
+    <h2 id="tally"></h2>
+    <p>Compare each toy with its full-size model or the vehicle that inspired the custom build. Years, paint and trim can differ.</p>
+    <div id="bays"></div>
+  </main>
+</body>
+</html>
