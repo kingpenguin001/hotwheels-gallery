@@ -191,7 +191,13 @@ function render(){
 document.getElementById("grid").onclick=e=>{const c=e.target.closest(".card");if(c)open(+c.dataset.i)};
 
 const lb=document.getElementById("lb");
-function open(i){cur=(i+view.length)%view.length;const c=view[cur];
+let originCard;
+function open(i){
+  cur = (i + view.length) % view.length;
+  const c = view[cur];
+  if (!lb.classList.contains("open")) {
+    originCard = document.querySelector('#grid [data-i="' + cur + '"]');
+  }
   document.getElementById("lbimg").src=full(c);document.getElementById("lbimg").alt=c.model;
   document.getElementById("lbcap").innerHTML=`<h2>${esc(c.model)}</h2><div class="row">${badge(c.brand)}<span class="stars">${stars(c.rating)}</span>${c.qty>1?`<span>×${c.qty} in collection</span>`:""}<span style="color:var(--muted)">#${c.id} · ${cur+1}/${view.length}</span></div>`;
   if (!IMG && c.brand === "HOT WHEELS") {
@@ -206,7 +212,7 @@ function open(i){cur=(i+view.length)%view.length;const c=view[cur];
 }
 function close(){
   lb.classList.remove("open");
-  document.querySelector('#grid [data-i="' + cur + '"]')?.focus();
+  originCard?.focus();
 }
 lb.querySelector(".x").onclick=close;
 lb.querySelector(".prev").onclick=()=>open(cur-1);
