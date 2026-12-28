@@ -59,7 +59,7 @@ header .guide-link:not([hidden]){margin-top:16px;color:white;background:#111}
 .guide-link:hover{text-decoration:underline}
 .lb .guide-link{margin-top:10px}
 .lb.open{overflow:auto;justify-content:safe center}
-.lb.open img{max-height:min(76vh,calc(100dvh - 210px));object-fit:contain;flex-shrink:0}
+.lb.open img{max-height:clamp(40dvh,100dvh - 210px,76dvh);object-fit:contain;flex-shrink:0}
 /* intro tour */
 .tour{position:fixed;inset:0;z-index:20;display:none}
 .tour.open{display:block}
