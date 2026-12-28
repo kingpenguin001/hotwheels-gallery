@@ -3,41 +3,133 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ruhaan's Car Collection</title>
+<title>Ruhaan's Garage · Die-cast collection</title>
+<link rel="stylesheet" href="garage.css">
 <style>
-:root{--bg:#0d1117;--panel:#161b22;--line:#2a313c;--text:#e6edf3;--muted:#8b949e;--orange:#ff6a00;--yellow:#ffc400;--blue:#1e6bff}
+:root{--panel:#161b22;--line:#2a313c;--text:#e6edf3;--muted:#8b949e;--orange:#ff6a00;--yellow:var(--paint);--blue:#1e6bff}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
-header{padding:32px 20px 24px;text-align:center;background:linear-gradient(135deg,#ff3d00 0%,#ff8a00 45%,#ffc400 100%);color:#111;position:relative;overflow:hidden}
-header:after{content:"";position:absolute;inset:auto 0 0 0;height:8px;background:repeating-linear-gradient(90deg,#111 0 20px,#fff 20px 40px)}
-header h1{margin:0;font-size:clamp(28px,5vw,48px);font-weight:900;font-style:italic;letter-spacing:-1px;text-transform:uppercase}
-header p{margin:6px 0 0;font-weight:600;opacity:.8}
-.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:22px auto 0;max-width:900px}
-.stat{background:rgba(0,0,0,.82);color:#fff;border-radius:12px;padding:10px 18px;min-width:110px}
-.stat b{display:block;font-size:26px;color:var(--yellow)}
-.stat span{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#ccc}
-.controls{position:sticky;top:0;z-index:5;background:rgba(13,17,23,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:7px 12px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600}
-.chip.on{background:var(--orange);border-color:var(--orange);color:#111}
-.chip small{opacity:.7;margin-left:4px}
-input,select{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:8px 12px;border-radius:8px;font-size:14px}
-input{min-width:200px}
-main{max-width:1400px;margin:0 auto;padding:20px}
-.count{color:var(--muted);font-size:14px;margin:0 0 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s;position:relative}
-.card:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(255,106,0,.25);border-color:var(--orange)}
-.card .ph{aspect-ratio:4/3;background:#222 center/cover no-repeat}
-.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.card .info{padding:12px 14px 14px}
-.card h3{margin:0 0 6px;font-size:15px;line-height:1.25;text-transform:uppercase}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text)}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  width: min(96%, 800px);
+  margin: 20px auto;
+  background: linear-gradient(#1a2c3d, #0e1b29);
+  border: 1px solid var(--steel);
+  border-radius: 8px;
+  box-shadow: inset 0 2px #ffffff0e, 0 4px 10px #0004;
+}
+.stat { text-align: center; padding: 8px 0 10px; }
+.stat + .stat { border-left: 1px solid var(--steel); }
+.stat b {
+  display: block;
+  font: 700 clamp(23px, 3vw, 32px)/1.1 var(--sign);
+  color: var(--paint);
+  font-variant-numeric: tabular-nums;
+}
+.stat span {
+  color: #d4deea;
+  font: 700 clamp(12px, 1.3vw, 15px)/1.2 var(--sign);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  justify-content: center;
+  padding: 14px 3%;
+  background: #101e2cf7;
+  border-block: 1px solid var(--steel);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.chips, .lookup { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip, input, select {
+  border: 1px solid #405268;
+  background: #1d3043;
+  color: var(--text);
+  padding: 9px 11px;
+  border-radius: 5px;
+  font: 600 13px system-ui, sans-serif;
+  min-width: 0;
+}
+.chip { cursor: pointer; box-shadow: 0 2px 0 #050c14; }
+.chip:hover, .chip:focus-visible { border-color: var(--paint); }
+.chip.on { background: var(--paint); border-color: var(--paint); color: #111; }
+.chip small { opacity: .8; margin-left: 5px; }
+input { background: #09131f; width: 190px; }
+input::placeholder { color: #bac5d2; }
+main { max-width: 1440px; margin: auto; padding: 24px 4%; }
+.floor { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.floor h2 {
+  margin: 0;
+  font: 700 clamp(24px, 3vw, 32px)/1 var(--sign);
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+.floor::after {
+  content: "";
+  order: 1;
+  flex: 1;
+  height: 8px;
+  background: repeating-linear-gradient(-55deg, #d79b2e 0 5px, transparent 5px 10px);
+}
+.count { order: 2; color: #bccddd; font-size: 14px; margin: 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 24px 18px; }
+.card {
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #46586b;
+  border-radius: 8px;
+  padding: 6px;
+  background: linear-gradient(#405367 0, #1e344a 10px, #112132 76%);
+  color: var(--text);
+  box-shadow: inset 0 2px #ffffff15, 0 3px #060b11, 0 7px 15px #0005;
+  transition: border-color .15s, transform .15s;
+  scroll-margin-top: 160px;
+  text-align: left;
+  min-width: 0;
+}
+.card:is(:hover, :focus-visible) { transform: translateY(-3px); border-color: var(--paint); }
+.card .ph { aspect-ratio: 4/3; overflow: hidden; border-radius: 4px 4px 0 0; }
+.card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card .info {
+  padding: 12px 8px 8px;
+  border-top: 5px ridge #5e7389;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.card h3 { margin: 0 0 10px; font: 700 21px/1.1 var(--sign); text-transform: uppercase; }
+.card .row { margin-top: auto; }
+.card .bay { position: absolute; left: 16px; top: 16px; }
+@media (max-width: 760px) {
+  .controls { position: static; flex-direction: column; gap: 10px; }
+  .chips { justify-content: center; }
+  .lookup { flex-wrap: nowrap; }
+  .lookup input { flex: 1; }
+  .lookup select { max-width: 46%; }
+  .stat span { letter-spacing: 0; }
+  .stats { margin-block: 12px; }
+  .chip { padding: 8px; font-size: 12px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
+  .card .info { padding: 8px 4px 4px; }
+  .card .row { flex-wrap: wrap; gap: 5px; }
+  .card h3 { font-size: 18px; }
+  .card .bay { left: 11px; top: 11px; font-size: 12px; padding: 2px 5px; }
+  .count { font-size: 12px; }
+  .floor { gap: 6px; }
+}
+@media (max-height: 500px) { .controls { position: static; } }
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .brand{white-space:nowrap;font-size:11px;font-weight:800;letter-spacing:.5px;padding:3px 8px;border-radius:6px;text-transform:uppercase}
 .stars{color:var(--yellow);font-size:15px;letter-spacing:1px;white-space:nowrap}
 .stars i{color:#3a414c;font-style:normal}
-.num{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.7);color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px}
-.qty{position:absolute;top:10px;right:10px;background:var(--blue);color:#fff;font-size:12px;font-weight:800;padding:3px 8px;border-radius:6px}
+.qty{position:absolute;top:13px;right:13px;background:var(--blue);color:#fff;font-size:12px;font-weight:800;padding:3px 8px;border-radius:6px}
 .empty{text-align:center;color:var(--muted);padding:60px}
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;z-index:10;align-items:center;justify-content:center;flex-direction:column;padding:20px}
 .lb.open{display:flex}
@@ -55,7 +147,6 @@ main{max-width:1400px;margin:0 auto;padding:20px}
 .note p{margin:0 0 10px;color:#d0d7de}
 .note .sig{text-align:right;font-weight:700;color:var(--orange);margin:0}
 .guide-link:not([hidden]){display:inline-block;color:#111;background:var(--yellow);border-radius:20px;padding:9px 16px;font-size:14px;font-weight:800;text-decoration:none}
-header .guide-link:not([hidden]){margin-top:16px;color:white;background:#111}
 .guide-link:hover{text-decoration:underline}
 .lb .guide-link{margin-top:10px}
 .lb.open{overflow:auto;justify-content:safe center}
@@ -92,29 +183,36 @@ header .guide-link:not([hidden]){margin-top:16px;color:white;background:#111}
 .replay:hover{transform:scale(1.08)}
 @media(max-width:600px){.guide img{width:100px}.bubble{min-width:0;margin-bottom:24px}.bubble p{font-size:14px}}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:30px}
-@media(max-width:600px){.lb .prev,.lb .next{top:auto;bottom:18px;transform:none}input{min-width:0;flex:1 1 100%}}
+@media(max-width:600px){.lb .prev,.lb .next{top:auto;bottom:18px;transform:none}}
 </style>
 </head>
 <body>
 <header>
-  <h1>Ruhaan's Car Collection</h1>
-  <p>A die-cast garage, rated by its collector, Ruhaan</p>
+  <h1 class="workshop"><img src="img/garage.webp" alt="Ruhaan's Garage"></h1>
+  <nav class="garage-nav" aria-label="Ruhaan's Garage">
+    <span aria-current="page">Garage floor</span>
+    <a id="guideLink" href="guide.html" hidden>Hot Wheels field guide</a>
+  </nav>
   <div class="stats" id="stats"></div>
-  <a class="guide-link" id="guideLink" href="guide.html" hidden>Hot Wheels field guide &rarr;</a>
 </header>
 <div class="controls">
   <div class="chips" id="brands"></div>
   <div class="chips" id="ratings"></div>
-  <input id="q" type="search" placeholder="Search cars...">
-  <select id="sort">
-    <option value="id">Collection order</option>
-    <option value="rating">Rating (high to low)</option>
-    <option value="name">Name (A-Z)</option>
-    <option value="brand">Brand</option>
-  </select>
+  <div class="lookup">
+    <input id="q" type="search" aria-label="Find a car or bay" placeholder="Find a car or bay…">
+    <select id="sort" aria-label="Sort cars">
+      <option value="id">Collection order</option>
+      <option value="rating">Rating (high to low)</option>
+      <option value="name">Name (A-Z)</option>
+      <option value="brand">Brand</option>
+    </select>
+  </div>
 </div>
 <main>
-  <p class="count" id="count"></p>
+  <div class="floor">
+    <h2>Parking bays</h2>
+    <p class="count" id="count" aria-live="polite"></p>
+  </div>
   <div class="grid" id="grid"></div>
 </main>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Car photo">
@@ -176,19 +274,37 @@ document.getElementById("q").oninput=e=>{state.q=e.target.value.trim().toLowerCa
 document.getElementById("sort").onchange=e=>{state.sort=e.target.value;render()};
 function setOn(id,el){document.querySelectorAll(`#${id} .chip`).forEach(c=>c.classList.toggle("on",c===el))}
 
+function bayName(car) {
+  return "Bay " + String(car.id).padStart(2, "0");
+}
+
+function matchesSearch(car) {
+  const bay = /^bay\s*0*(\d+)$/.exec(state.q);
+  if (bay) return car.id === Number(bay[1]);
+  return [car.model, car.brand, bayName(car)].some(text => text.toLowerCase().includes(state.q));
+}
+
 function render(){
-  view=CARS.filter(c=>(state.brand==="ALL"||c.brand===state.brand)&&c.rating>=state.rating&&(!state.q||(c.model+" "+c.brand).toLowerCase().includes(state.q)));
+  view=CARS.filter(c=>(state.brand==="ALL"||c.brand===state.brand)&&c.rating>=state.rating&&matchesSearch(c));
   const s=state.sort;
   view.sort((a,b)=>s==="rating"?b.rating-a.rating||a.id-b.id:s==="name"?a.model.localeCompare(b.model):s==="brand"?a.brand.localeCompare(b.brand)||a.id-b.id:a.id-b.id);
   document.getElementById("count").textContent=`Showing ${view.length} of ${CARS.length} models`;
   document.getElementById("grid").innerHTML=view.length?view.map((c,i)=>`
-    <div class="card" tabindex="-1" data-i="${i}">
-      <span class="num">#${c.id}</span>${c.qty>1?`<span class="qty">×${c.qty}</span>`:""}
+    <div class="card" role="button" tabindex="0" data-i="${i}">
+      <span class="bay">${bayName(c)}</span>${c.qty>1?`<span class="qty">×${c.qty}</span>`:""}
       <div class="ph"><img loading="lazy" src="${thumb(c)}" alt="${esc(c.model)}"></div>
       <div class="info"><h3>${esc(c.model)}</h3><div class="row">${badge(c.brand)}<span class="stars">${stars(c.rating)}</span></div></div>
     </div>`).join(""):`<div class="empty">No cars match. Try another filter.</div>`;
 }
 document.getElementById("grid").onclick=e=>{const c=e.target.closest(".card");if(c)open(+c.dataset.i)};
+
+document.getElementById("grid").onkeydown = event => {
+  if (tour.classList.contains("open")) return;
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    event.target.click();
+  }
+};
 
 const lb=document.getElementById("lb");
 let originCard;
@@ -199,7 +315,7 @@ function open(i){
     originCard = document.querySelector('#grid [data-i="' + cur + '"]');
   }
   document.getElementById("lbimg").src=full(c);document.getElementById("lbimg").alt=c.model;
-  document.getElementById("lbcap").innerHTML=`<h2>${esc(c.model)}</h2><div class="row">${badge(c.brand)}<span class="stars">${stars(c.rating)}</span>${c.qty>1?`<span>×${c.qty} in collection</span>`:""}<span style="color:var(--muted)">#${c.id} · ${cur+1}/${view.length}</span></div>`;
+  document.getElementById("lbcap").innerHTML=`<h2>${esc(c.model)}</h2><div class="row">${badge(c.brand)}<span class="stars">${stars(c.rating)}</span>${c.qty>1?`<span>×${c.qty} in collection</span>`:""}<span style="color:var(--muted)">${bayName(c)} · ${cur+1}/${view.length}</span></div>`;
   if (!IMG && c.brand === "HOT WHEELS") {
     const link = document.createElement("a");
     link.className = "guide-link";
@@ -247,9 +363,9 @@ const STEPS=[
   {sel:"#stats",t:"My garage in numbers",x:`Here's the scoreboard: how many cars I have, my brands, and how many earned a full 5 stars from me (${fives} so far!).`},
   {sel:"#brands",t:"Pick a brand",x:"Tap a brand to see only those cars. Hot Wheels is my biggest team! Tap \"All brands\" to see everything again."},
   {sel:"#ratings",t:"My ratings",x:"Want only my absolute favourites? Tap ★5. Or ★4+ to see the cars I really like."},
-  {sel:"#q",t:"Looking for one car?",x:"Type a name here, like \"Supra\" or \"Mazda\", and I'll find it for you."},
+  {sel:"#q",t:"Looking for one car?",x:"Type a name like Supra or a parking number like Bay 05 to find a car."},
   {sel:"#sort",t:"Line them up",x:"Sort my cars by rating, by name, by brand, or in the order they joined my garage."},
-  {sel:".card",t:"Take a closer look",x:"Tap any car to see it big. Then use the arrows (or swipe on a phone) to drive through the whole collection. ×2 means I have two of them!"},
+  {sel:".card",t:"Take a closer look",x:"Each car has its own numbered bay. Tap a car to see it big. Then use the arrows (or swipe on a phone) to drive through the whole collection. ×2 means I have two of them!"},
   {t:"Ready, set, go!",x:"That's it! Now go explore my garage. If you need me again, tap my face in the bottom corner.",last:true}
 ];
 const tour=document.getElementById("tour"),hole=document.getElementById("hole"),guide=document.getElementById("guide");
