@@ -213,7 +213,10 @@ lb.addEventListener("touchend",e=>{if(tx===null)return;const d=e.changedTouches[
 render();
 const requestedCode = new URLSearchParams(location.search).get("car");
 const requestedIndex = view.findIndex(car => car.code === requestedCode);
-if (requestedIndex >= 0) open(requestedIndex);
+if (requestedIndex >= 0) {
+  open(requestedIndex);
+  lb.querySelector(".x").focus();
+}
 // ---- Ruhaan's intro tour ----
 const AVATAR=document.getElementById("guideImg").src;
 document.getElementById("replay").style.backgroundImage=`url("${AVATAR}")`;
