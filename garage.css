@@ -81,6 +81,6 @@ body {
   white-space: nowrap;
 }
 
-@media (max-width: 370px) {
-  .garage-nav > * { padding-inline: 9px; letter-spacing: .02em; }
+@media (max-width: 520px) {
+  .garage-nav > * { padding-inline: 8px; letter-spacing: .02em; text-align: center; }
 }
