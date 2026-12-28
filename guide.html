@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hot Wheels field guide · Ruhaan’s Garage</title>
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="cars.js"></script>
+  <script defer src="guide-data.js"></script>
+  <script defer src="guide.js"></script>
+</head>
+<body>
+  <header>
+    <nav aria-label="Garage">
+      <a href="index.html?notour"><span aria-hidden="true">←</span> Ruhaan’s Garage</a>
+      <label>Jump to a car <select id="jump"></select></label>
+    </nav>
+  </header>
+  <main>
+    <div class="heading">
+      <div>
+        <h1>Hot Wheels <em>field guide</em></h1>
+        <p id="intro"></p>
+      </div>
+      <details>
+        <summary>How to read a Hot Wheels card</summary>
+        <p>A <strong>casting</strong> is the car’s basic design. Mattel can release it in different colours, with new wheels or printed graphics called <strong>tampos</strong>.</p>
+        <p>Look for the <strong>series</strong> on the packaging. A number like 3/5 means the third model in a set of five. The <strong>toy code</strong> on the back helps identify a release. Cars sold together can share a pack code.</p>
+        <p>Compare each suggested release below with your own packaging. The year describes that release. The copyright year on the base can be much earlier.</p>
+        <a href="https://www.wheelwonderland.com/en/guides/hot-wheels-toy-number-collector-number/">Read the numbering guide ↗</a>
+      </details>
+    </div>
+    <section id="feature" aria-labelledby="question">
+      <div class="prompt">
+        <img src="img/ruhaan.webp" alt="">
+        <div aria-live="polite">
+          <span id="theme"></span>
+          <h2 id="question"></h2>
+        </div>
+        <div class="arrows">
+          <button id="prev" aria-label="Previous comparison">←</button>
+          <button id="next" aria-label="Next comparison">→</button>
+        </div>
+      </div>
+      <div id="comparison"></div>
+    </section>
+    <section aria-labelledby="browse">
+      <h2 id="browse">Explore the garage</h2>
+      <div id="filters" role="group" aria-label="Filter by theme"></div>
+      <div id="grid"></div>
+    </section>
+  </main>
+  <template id="entry">
+    <article>
+      <a class="photo"><img alt=""><span></span></a>
+      <div class="copy">
+        <div class="meta"></div>
+        <h3></h3>
+        <p></p>
+        <div class="release"></div>
+      </div>
+    </article>
+  </template>
+</body>
+</html>

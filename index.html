@@ -54,6 +54,12 @@ main{max-width:1400px;margin:0 auto;padding:20px}
 .note h2{margin:0 0 10px;font-style:italic;text-transform:uppercase;color:var(--yellow)}
 .note p{margin:0 0 10px;color:#d0d7de}
 .note .sig{text-align:right;font-weight:700;color:var(--orange);margin:0}
+.guide-link:not([hidden]){display:inline-block;color:#111;background:var(--yellow);border-radius:20px;padding:9px 16px;font-size:14px;font-weight:800;text-decoration:none}
+header .guide-link:not([hidden]){margin-top:16px;color:white;background:#111}
+.guide-link:hover{text-decoration:underline}
+.lb .guide-link{margin-top:10px}
+.lb.open{overflow:auto;justify-content:safe center}
+.lb.open img{max-height:min(76vh,calc(100dvh - 210px));object-fit:contain;flex-shrink:0}
 /* intro tour */
 .tour{position:fixed;inset:0;z-index:20;display:none}
 .tour.open{display:block}
@@ -94,6 +100,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px}
   <h1>Ruhaan's Car Collection</h1>
   <p>A die-cast garage, rated by its collector, Ruhaan</p>
   <div class="stats" id="stats"></div>
+  <a class="guide-link" id="guideLink" href="guide.html" hidden>Hot Wheels field guide &rarr;</a>
 </header>
 <div class="controls">
   <div class="chips" id="brands"></div>
@@ -141,6 +148,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px}
 <script>
 const CARS=window.CARS;
 const IMG=window.IMAGES||null;
+document.getElementById("guideLink").hidden = Boolean(IMG);
 const thumb=c=>IMG?IMG[c.code].t:`img/thumb/${c.code}.jpg`;
 const full=c=>IMG?IMG[c.code].f:`img/full/${c.code}.jpg`;
 const BRAND_COLORS={"HOT WHEELS":["#ff6a00","#111"],"MAJORETTE":["#ffd200","#111"],"TEAMSTERZ":["#1e6bff","#fff"],"DACTOY":["#2ecc71","#111"]};
@@ -186,6 +194,13 @@ const lb=document.getElementById("lb");
 function open(i){cur=(i+view.length)%view.length;const c=view[cur];
   document.getElementById("lbimg").src=full(c);document.getElementById("lbimg").alt=c.model;
   document.getElementById("lbcap").innerHTML=`<h2>${esc(c.model)}</h2><div class="row">${badge(c.brand)}<span class="stars">${stars(c.rating)}</span>${c.qty>1?`<span>×${c.qty} in collection</span>`:""}<span style="color:var(--muted)">#${c.id} · ${cur+1}/${view.length}</span></div>`;
+  if (!IMG && c.brand === "HOT WHEELS") {
+    const link = document.createElement("a");
+    link.className = "guide-link";
+    link.href = "guide.html#" + encodeURIComponent(c.code);
+    link.textContent = "Explore in field guide →";
+    document.getElementById("lbcap").append(link);
+  }
   lb.classList.add("open")}
 function close(){lb.classList.remove("open")}
 lb.querySelector(".x").onclick=close;
@@ -196,6 +211,9 @@ document.onkeydown=e=>{if(!lb.classList.contains("open"))return;if(e.key==="Esca
 let tx=null;lb.addEventListener("touchstart",e=>tx=e.touches[0].clientX);
 lb.addEventListener("touchend",e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)open(cur+(d<0?1:-1));tx=null});
 render();
+const requestedCode = new URLSearchParams(location.search).get("car");
+const requestedIndex = view.findIndex(car => car.code === requestedCode);
+if (requestedIndex >= 0) open(requestedIndex);
 // ---- Ruhaan's intro tour ----
 const AVATAR=document.getElementById("guideImg").src;
 document.getElementById("replay").style.backgroundImage=`url("${AVATAR}")`;
@@ -240,7 +258,7 @@ document.getElementById("replay").onclick=startTour;
 addEventListener("resize",()=>{if(tour.classList.contains("open"))showStep(step)});
 addEventListener("keydown",e=>{if(!tour.classList.contains("open"))return;if(e.key==="Escape")endTour();if(e.key==="ArrowRight"||e.key==="Enter")document.getElementById("tNext").click();if(e.key==="ArrowLeft"&&step)showStep(step-1)});
 let seen=false;try{seen=localStorage.getItem("ruhaanTourSeen")}catch(e){}
-if(!seen&&!/[?&]notour/.test(location.search))startTour();
+if(requestedIndex < 0 && !seen&&!/[?&]notour/.test(location.search))startTour();
 </script>
 </body>
 </html>
