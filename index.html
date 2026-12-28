@@ -108,7 +108,7 @@ main { max-width: 1440px; margin: auto; padding: 24px 4%; }
 .card .row { margin-top: auto; }
 .card .bay { position: absolute; left: 16px; top: 16px; }
 @media (max-width: 760px) {
-  .controls { position: static; flex-direction: column; gap: 10px; }
+  .controls { position: static; flex-flow: column nowrap; gap: 10px; }
   .chips { justify-content: center; }
   .lookup { flex-wrap: nowrap; }
   .lookup input { flex: 1; }
@@ -123,6 +123,10 @@ main { max-width: 1440px; margin: auto; padding: 24px 4%; }
   .card .bay { left: 11px; top: 11px; font-size: 12px; padding: 2px 5px; }
   .count { font-size: 12px; }
   .floor { gap: 6px; }
+}
+@media (max-width: 370px) {
+  .lookup { flex-direction: column; }
+  .lookup input, .lookup select { width: 100%; max-width: none; flex: auto; }
 }
 @media (max-height: 500px) { .controls { position: static; } }
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -182,6 +186,13 @@ main { max-width: 1440px; margin: auto; padding: 24px 4%; }
 .replay{position:fixed;right:16px;bottom:16px;z-index:8;width:62px;height:62px;border-radius:50%;border:3px solid var(--orange);background:var(--panel) 50% 4%/230% auto no-repeat;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.5)}
 .replay:hover{transform:scale(1.08)}
 @media(max-width:600px){.guide img{width:100px}.bubble{min-width:0;margin-bottom:24px}.bubble p{font-size:14px}}
+@media (max-width: 460px) {
+  .bubble .bar { flex-wrap: wrap; justify-content: center; }
+  .guide img { width: 16vw; }
+  .tour.intro .guide img { width: min(50vw, 32vh); }
+  .bubble { padding: 12px; }
+  .bubble h4, .tour.intro .bubble h4 { padding: 0 44px 0 0; }
+}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:30px}
 @media(max-width:600px){.lb .prev,.lb .next{top:auto;bottom:18px;transform:none}}
 </style>
