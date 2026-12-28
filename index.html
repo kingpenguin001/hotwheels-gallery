@@ -281,7 +281,7 @@ function bayName(car) {
 function matchesSearch(car) {
   const bay = /^bay\s*0*(\d+)$/.exec(state.q);
   if (bay) return car.id === Number(bay[1]);
-  return [car.model, car.brand, bayName(car)].some(text => text.toLowerCase().includes(state.q));
+  return [car.model, car.brand, bayName(car)].join(" ").toLowerCase().includes(state.q);
 }
 
 function render(){
